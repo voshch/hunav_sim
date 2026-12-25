@@ -7,10 +7,9 @@ if(NOT CMAKE_CXX_STANDARD)
 endif()
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-  add_compile_options(-Wall -Wextra -Wpedantic -Werror)
+  add_compile_options(-Wall -Wextra -Wpedantic -Werror -Wno-error=deprecated-declarations)
 endif()
 
-# Qt5 boilerplate options from http://doc.qt.io/qt-5/cmake-manual.html
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 set(CMAKE_AUTOMOC ON)
 
@@ -22,14 +21,15 @@ find_package(nav2_msgs REQUIRED)
 find_package(nav_msgs REQUIRED)
 find_package(hunav_msgs REQUIRED)
 find_package(pluginlib REQUIRED)
-find_package(Qt5 REQUIRED COMPONENTS Core Gui Widgets Xml Test Concurrent)
 find_package(rclcpp REQUIRED)
 find_package(rclcpp_lifecycle REQUIRED)
 find_package(rviz_common REQUIRED)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Xml Test Concurrent)
 find_package(rviz_default_plugins REQUIRED)
 find_package(rviz_ogre_vendor REQUIRED)
 find_package(rviz_rendering REQUIRED)
 find_package(std_msgs REQUIRED)
+find_package(tf2 REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
 find_package(visualization_msgs REQUIRED)
 
@@ -60,7 +60,6 @@ set(dependencies
   nav2_msgs
   nav_msgs
   pluginlib
-  Qt5
   rclcpp
   rclcpp_lifecycle
   rviz_common
@@ -75,19 +74,29 @@ set(dependencies
   ament_index_cpp
 )
 
-ament_target_dependencies(${library_name}
+function(link_packages target)
+  foreach(package ${ARGN})
+    if(${package}_TARGETS)
+      target_link_libraries(${target} PUBLIC ${${package}_TARGETS})
+    else()
+      target_include_directories(${target} PUBLIC ${${package}_INCLUDE_DIRS})
+      target_link_libraries(${target} PUBLIC ${${package}_LIBRARIES})
+    endif()
+  endforeach()
+endfunction()
+
+link_packages(${library_name}
   ${dependencies}
 )
 
 target_include_directories(${library_name} PUBLIC
-  ${Qt5Widgets_INCLUDE_DIRS}
-  ${Qt5Xml_INCLUDE_DIRS}
   ${OGRE_INCLUDE_DIRS}
 )
 
-target_link_libraries(${library_name}
+target_link_libraries(${library_name} PUBLIC
   rviz_common::rviz_common
-  Qt5::Xml 
+  Qt6::Widgets
+  Qt6::Xml
 )
 
 # Causes the visibility macros to use dllexport rather than dllimport,
@@ -131,7 +140,7 @@ endif()
 ament_export_include_directories(include)
 ament_export_targets(${library_name} HAS_LIBRARY_TARGET)
 ament_export_dependencies(
-  Qt5
+  Qt6
   rviz_common
   geometry_msgs
   map_msgs

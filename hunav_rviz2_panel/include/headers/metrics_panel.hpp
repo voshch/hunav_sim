@@ -27,7 +27,7 @@
 #include <rviz_common/message_filter_display.hpp>
 
 #include <QTreeWidget>
-#include <tf2/LinearMath/Quaternion.h>
+#include <tf2/LinearMath/Quaternion.hpp>
 
 class QLineEdit;
 

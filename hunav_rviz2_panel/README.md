@@ -24,8 +24,7 @@ This package provides two specialized RViz2 panels:
 * `ros-humble-nav2-lifecycle-manager` - Node lifecycle management  
 * `ament_index_cpp` - Package resource location
 * `yaml-cpp` - YAML file parsing and generation
-* `qtbase5-dev` - Qt5 development libraries
-* `libqt5xml5-dev` - Qt5 XML support
+* `qt6-base-dev` - Qt 6 development libraries, XML support included
 
 ### ROS2 Package Dependencies
 

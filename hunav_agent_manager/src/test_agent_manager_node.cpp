@@ -2,8 +2,8 @@
 #include "hunav_msgs/msg/agent.hpp"
 #include "hunav_msgs/msg/agents.hpp"
 #include "rclcpp/rclcpp.hpp"
-#include <tf2/LinearMath/Matrix3x3.h>
-#include <tf2/LinearMath/Quaternion.h>
+#include <tf2/LinearMath/Matrix3x3.hpp>
+#include <tf2/LinearMath/Quaternion.hpp>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 //#include "hunav_msgs/srv/is_robot_visible.hpp"
 #include "hunav_msgs/srv/compute_agents.hpp"
